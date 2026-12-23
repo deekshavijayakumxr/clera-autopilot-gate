@@ -142,7 +142,14 @@ class GateTests(unittest.TestCase):
                       "Must be a US citizen or green card holder.",
                       "Knowledge of US citizenship law is required."):
             self.assertEqual(evaluate_question(q(label), IN).status, "PAUSE_FOR_HUMAN", label)
-    
+    def test_plain_work_authorization(self):
+        axon = ("Are you legally authorized to work in the United States for any "
+                "US employer now and in the future?")
+        self.check(axon, US, "AUTO_FILL", "WORK_AUTH_YES", "Yes")
+        self.check(axon, IN, "HARD_BLOCK", "WORK_AUTH_NO", "No")
+        self.check(axon, OPT, "PAUSE_FOR_HUMAN", "AUTH_STATUS_UNKNOWN")
+        self.check("Are you authorized to work in the U.S.?", OPT,
+                   "AUTO_FILL", "WORK_AUTH_YES", "Yes")
     def test_invariant(self):
         bad = GateDecision("AUTO_FILL", "X", (0, 1), "FAIL_CLOSED", "bad", "Yes")
         with self.assertRaises(AssertionError):

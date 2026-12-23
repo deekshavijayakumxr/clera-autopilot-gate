@@ -281,7 +281,19 @@ def _rules(q: QuestionNode, profile: CandidateProfile) -> GateDecision:
             return _answer(q, "AUTO_FILL", "VISA_SPONSORSHIP_REQUIRED_NO", matched,
                            f"authorized in {country} without sponsorship", "No")
         return _pause("AUTH_STATUS_UNKNOWN", matched, f"no authorization data for {country}")
-
+    plain_auth_vocab = _AUTH | set(
+        "are you currently legally to work in the for any employer now and or future".split()
+    )
+    if (rest[:2] == ["are", "you"] and one_you and present & _AUTH and "work" in present
+            and set(rest) <= plain_auth_vocab):
+        lasting = bool(present & {"future", "any"})
+        if authorized and not (needs and lasting):
+            return _answer(q, "AUTO_FILL", "WORK_AUTH_YES", whole,
+                           f"authorized to work in {country}", "Yes")
+        if needs and lasting and not authorized:
+            return _answer(q, "HARD_BLOCK", "WORK_AUTH_NO", whole,
+                           f"needs sponsorship in {country}", "No")
+        return _pause("AUTH_STATUS_UNKNOWN", whole, f"cannot confirm authorization in {country}")
     return _pause("FAIL_CLOSED_UNMAPPED", whole, "no rule matches this phrasing")
 
 

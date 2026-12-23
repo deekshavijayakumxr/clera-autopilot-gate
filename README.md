@@ -64,9 +64,17 @@ The digest detects accidental edits, not an attacker who can also rewrite it.
 - `--live` evaluates eligibility sentences from job descriptions, not the
   employer's application form.
 - Jurisdictions: US, UK, DE. English only.
-- Plain "Are you authorized to work in the US?" has no rule and pauses.
+- Plain work-authorization questions are answered only in simple phrasings. Ones
+  asking about "any employer" or "future" pause for temporary permit holders.
 - `raw_span` uses `ensure_ascii=False`. Labels containing `"`, `\` or control
   characters slice to their JSON-escaped form; `json.loads` of the quoted slice
   recovers the label.
 - `matched_span` indexes into `label`; `raw_span` indexes into canonical JSON.
 --live also judges visaSponsorship=False metadata. Citizenship statements block only in a few unhedged phrasings; security clearance is not checked.
+## Tested on real forms
+
+Running `real_check.py` on a public Greenhouse application (Axon) showed that a
+plain work-authorization question had no rule. Added the rule and a test using
+that exact wording.
+
+    py real_check.py axon 7766519003
