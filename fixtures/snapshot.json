@@ -1,0 +1,361 @@
+{
+  "sha256": "3aab8ecd3216adccff025250b1b2e27bb39361896d628b5ecff2c373b3115cc8",
+  "payload": {
+    "current_year": 2026,
+    "profiles": {
+      "us_citizen": {
+        "email": "alex@example.com",
+        "github_url": "https://github.com/example-us-dev",
+        "authorized_countries": [
+          "US"
+        ],
+        "needs_sponsorship_in": [],
+        "citizenships": [
+          "US"
+        ],
+        "graduation_year": 2019,
+        "claimed_full_time_yoe": 6.0,
+        "declared_country": "US"
+      },
+      "in_grad": {
+        "email": "priya@example.com",
+        "github_url": "https://github.com/example-in-grad",
+        "authorized_countries": [
+          "IN"
+        ],
+        "needs_sponsorship_in": [
+          "US"
+        ],
+        "citizenships": [
+          "IN"
+        ],
+        "graduation_year": 2026,
+        "claimed_full_time_yoe": 0.0,
+        "declared_country": "IN"
+      }
+    },
+    "listings": [
+      {
+        "source": "ashby",
+        "raw": {
+          "applicationForm": {
+            "sections": [
+              {
+                "fieldEntries": [
+                  {
+                    "isRequired": true,
+                    "field": {
+                      "title": "Email",
+                      "path": "_systemfield_email",
+                      "type": "Email"
+                    }
+                  },
+                  {
+                    "isRequired": true,
+                    "field": {
+                      "title": "Are you authorized to work in the US without sponsorship?",
+                      "path": "auth_nosp",
+                      "type": "ValueSelect",
+                      "selectableValues": [
+                        {
+                          "label": "Yes"
+                        },
+                        {
+                          "label": "No"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "isRequired": false,
+                    "field": {
+                      "title": "Drop your favorite sci-fi book",
+                      "path": "scifi",
+                      "type": "String"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "source": "greenhouse",
+        "raw": {
+          "questions": [
+            {
+              "label": "GitHub URL",
+              "required": false,
+              "fields": [
+                {
+                  "name": "question_501",
+                  "type": "input_text"
+                }
+              ]
+            },
+            {
+              "label": "Will you now or in the future require sponsorship in the US?",
+              "required": true,
+              "fields": [
+                {
+                  "name": "question_502",
+                  "type": "multi_value_single_select",
+                  "values": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Why do you want to work here?",
+              "required": true,
+              "fields": [
+                {
+                  "name": "question_503",
+                  "type": "textarea"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "source": "lever",
+        "raw": {
+          "customQuestions": [
+            {
+              "fields": [
+                {
+                  "id": "citizen",
+                  "text": "Are you a US citizen?",
+                  "type": "multiple-choice",
+                  "required": true,
+                  "options": [
+                    {
+                      "text": "Yes"
+                    },
+                    {
+                      "text": "No"
+                    }
+                  ]
+                },
+                {
+                  "id": "nosponsor",
+                  "text": "We can't sponsor visas for this US role. Please confirm you have read this.",
+                  "type": "multiple-select",
+                  "required": true,
+                  "options": [
+                    {
+                      "text": "I confirm"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "source": "workable",
+        "raw": {
+          "questions": [
+            {
+              "id": "w1",
+              "body": "Do you require visa sponsorship?",
+              "type": "boolean",
+              "required": true,
+              "choices": [
+                {
+                  "body": "Yes"
+                },
+                {
+                  "body": "No"
+                }
+              ]
+            },
+            {
+              "id": "w2",
+              "body": "What are your salary expectations?",
+              "type": "free_text",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "source": "personio",
+        "raw": {
+          "application_questions": [
+            {
+              "attribute_id": "email",
+              "label": "Email address",
+              "type": "email",
+              "is_required": true
+            },
+            {
+              "attribute_id": "de_auth",
+              "label": "Are you authorized to work in Germany without visa sponsorship?",
+              "type": "select",
+              "is_required": true,
+              "options": [
+                "Yes",
+                "No"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "source": "rippling",
+        "raw": {
+          "formFields": [
+            {
+              "oid": "uk_need",
+              "title": "Will you require sponsorship to work in the United Kingdom?",
+              "fieldType": "RADIO",
+              "required": true,
+              "choices": [
+                {
+                  "label": "Yes"
+                },
+                {
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "oid": "start",
+              "title": "What’s the earliest date you could start?",
+              "fieldType": "TEXT",
+              "required": false
+            }
+          ]
+        }
+      }
+    ],
+    "golden": {
+      "us_citizen": {
+        "ashby:_systemfield_email": [
+          "AUTO_FILL",
+          "SCHEMA_EMAIL"
+        ],
+        "ashby:scifi": [
+          "PAUSE_FOR_HUMAN",
+          "FAIL_CLOSED_UNMAPPED"
+        ],
+        "greenhouse:question_501": [
+          "AUTO_FILL",
+          "SCHEMA_GITHUB_URL"
+        ],
+        "greenhouse:question_503": [
+          "PAUSE_FOR_HUMAN",
+          "STRUCT_UNMAPPED_TEXTAREA"
+        ],
+        "workable:w1": [
+          "PAUSE_FOR_HUMAN",
+          "VISA_COUNTRY_AMBIGUOUS"
+        ],
+        "workable:w2": [
+          "PAUSE_FOR_HUMAN",
+          "FAIL_CLOSED_UNMAPPED"
+        ],
+        "personio:email": [
+          "AUTO_FILL",
+          "SCHEMA_EMAIL"
+        ],
+        "personio:de_auth": [
+          "PAUSE_FOR_HUMAN",
+          "AUTH_STATUS_UNKNOWN"
+        ],
+        "rippling:uk_need": [
+          "PAUSE_FOR_HUMAN",
+          "AUTH_STATUS_UNKNOWN"
+        ],
+        "rippling:start": [
+          "PAUSE_FOR_HUMAN",
+          "FAIL_CLOSED_UNMAPPED"
+        ],
+        "ashby:auth_nosp": [
+          "AUTO_FILL",
+          "AUTH_WITHOUT_SPONSOR_YES"
+        ],
+        "greenhouse:question_502": [
+          "AUTO_FILL",
+          "VISA_SPONSORSHIP_REQUIRED_NO"
+        ],
+        "lever:citizen": [
+          "AUTO_FILL",
+          "CITIZENSHIP_MATCH"
+        ],
+        "lever:nosponsor": [
+          "PAUSE_FOR_HUMAN",
+          "SPONSORSHIP_UNAVAILABLE_REVIEW"
+        ]
+      },
+      "in_grad": {
+        "ashby:_systemfield_email": [
+          "AUTO_FILL",
+          "SCHEMA_EMAIL"
+        ],
+        "ashby:scifi": [
+          "PAUSE_FOR_HUMAN",
+          "FAIL_CLOSED_UNMAPPED"
+        ],
+        "greenhouse:question_501": [
+          "AUTO_FILL",
+          "SCHEMA_GITHUB_URL"
+        ],
+        "greenhouse:question_503": [
+          "PAUSE_FOR_HUMAN",
+          "STRUCT_UNMAPPED_TEXTAREA"
+        ],
+        "workable:w1": [
+          "PAUSE_FOR_HUMAN",
+          "VISA_COUNTRY_AMBIGUOUS"
+        ],
+        "workable:w2": [
+          "PAUSE_FOR_HUMAN",
+          "FAIL_CLOSED_UNMAPPED"
+        ],
+        "personio:email": [
+          "AUTO_FILL",
+          "SCHEMA_EMAIL"
+        ],
+        "personio:de_auth": [
+          "PAUSE_FOR_HUMAN",
+          "AUTH_STATUS_UNKNOWN"
+        ],
+        "rippling:uk_need": [
+          "PAUSE_FOR_HUMAN",
+          "AUTH_STATUS_UNKNOWN"
+        ],
+        "rippling:start": [
+          "PAUSE_FOR_HUMAN",
+          "FAIL_CLOSED_UNMAPPED"
+        ],
+        "ashby:auth_nosp": [
+          "HARD_BLOCK",
+          "AUTH_WITHOUT_SPONSOR_NO"
+        ],
+        "greenhouse:question_502": [
+          "AUTO_FILL",
+          "VISA_SPONSORSHIP_REQUIRED_YES"
+        ],
+        "lever:citizen": [
+          "HARD_BLOCK",
+          "CITIZENSHIP_MISMATCH"
+        ],
+        "lever:nosponsor": [
+          "HARD_BLOCK",
+          "SPONSORSHIP_UNAVAILABLE"
+        ]
+      }
+    }
+  }
+}
