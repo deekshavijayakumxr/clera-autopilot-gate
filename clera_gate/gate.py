@@ -76,13 +76,20 @@ _WITHOUT_VOCAB = _SPONSOR | _AUTH | _NEED | frozenset(
     "employment requiring needing now or future".split()
 )
 _NEED_VOCAB = _SPONSOR | _NEED | frozenset(
-    "will do would you now currently or in the future at any time point a an to "
+    "will do would you now currently legally or in the future at any time point a an to "
     "for of us company employment work visa status immigration authorization "
     "eg h 1b".split()
 )
 _CITIZEN_VOCAB = _CITIZEN | frozenset("are you currently a an of the do hold have".split())
 
-
+# A bracketed list of example visa types adds no polarity, so it can be ignored.
+# Any other bracket content is still read by the rules.
+_VISA_EXAMPLES = re.compile(
+    r"\(\s*(?:e\.?g\.?|incl(?:\.|uding)|such as|for example)[,:]?"
+    r"(?:\s*but not limited to[,:]?)?\s*"
+    r"(?:(?:H-?1-?B|[FJLO]-?1|E-?3|TN|STEM|OPT|CPT|visas?|status|etc\.?|or|and)\b[\s,./]*)+\)",
+    re.IGNORECASE,
+)
 def _jurisdictions(label: str, tokens: list[Token], demonyms: bool) -> tuple[set[str], set[int]]:
     """Return country codes found and the token indexes that named them."""
     words = [t[0] for t in tokens]
@@ -212,7 +219,9 @@ def _citizenship(q: QuestionNode, profile: CandidateProfile, tokens: list[Token]
 
 def _rules(q: QuestionNode, profile: CandidateProfile) -> GateDecision:
     whole = (0, len(q.label))
-    tokens = tokenize_with_offsets(q.label)
+    # Blank with spaces so that character offsets do not move.
+    text = _VISA_EXAMPLES.sub(lambda m: " " * len(m.group()), q.label)
+    tokens = tokenize_with_offsets(text)
     words = [t[0] for t in tokens]
     present = set(words)
     codes, used = _jurisdictions(q.label, tokens, demonyms=False)

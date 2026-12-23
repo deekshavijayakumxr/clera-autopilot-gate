@@ -150,6 +150,18 @@ class GateTests(unittest.TestCase):
         self.check(axon, OPT, "PAUSE_FOR_HUMAN", "AUTH_STATUS_UNKNOWN")
         self.check("Are you authorized to work in the U.S.?", OPT,
                    "AUTO_FILL", "WORK_AUTH_YES", "Yes")
+    def test_visa_examples_in_brackets(self):
+        privacy = ("Will you now or in the future require sponsorship to work in the US? "
+                   "(incl. but not limited to, H1-B, OPT, O-1, etc)")
+        for label in (privacy,
+                      "Will you require sponsorship to legally work in the U.S.?"):
+            self.check(label, IN, "AUTO_FILL", "VISA_SPONSORSHIP_REQUIRED_YES", "Yes")
+            self.check(label, US, "AUTO_FILL", "VISA_SPONSORSHIP_REQUIRED_NO", "No")
+
+    def test_other_brackets_still_count(self):
+        for label in ("Will you require sponsorship in the US (other than OPT)?",
+                      "Will you require sponsorship in the US (e.g. not H-1B)?"):
+            self.assertEqual(evaluate_question(q(label), IN).status, "PAUSE_FOR_HUMAN", label)
     def test_invariant(self):
         bad = GateDecision("AUTO_FILL", "X", (0, 1), "FAIL_CLOSED", "bad", "Yes")
         with self.assertRaises(AssertionError):
